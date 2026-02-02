@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise... 🎀</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --pastel-pink: #ffdae0;
+            --dark-pink: #ff85a1;
+            --pastel-purple: #f3e5f5;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+            background-color: var(--pastel-pink);
+            overflow: hidden;
+        }
+
+        /* --- Intro Video Section --- */
+        #videoIntro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease-out;
+        }
+
+        #introVideo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #startBtn {
+            position: absolute;
+            padding: 20px 40px;
+            background: white;
+            border-radius: 50px;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 101;
+        }
+
+        /* --- Valentine Main Page --- */
+        #mainContent {
+            display: none;
+            height: 100vh;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--pastel-pink) 0%, var(--pastel-purple) 100%);
+        }
+
+        .card {
+            background: white;
+            padding: 3rem;
+            border-radius: 40px;
+            box-shadow: 0 15px 35px rgba(255, 133, 161, 0.2);
+            max-width: 400px;
+            position: relative;
+        }
+
+        h1 { color: var(--dark-pink); margin-bottom: 20px; }
+
+        .cat-gif {
+            width: 200px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            min-height: 60px; /* Keeps layout stable */
+        }
+
+        button.choice-btn {
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            background-color: var(--dark-pink); /* Same color for both! */
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 133, 161, 0.4);
+            transition: transform 0.2s;
+        }
+
+        #yesBtn {
+            display: none; /* Initially hidden */
+        }
+
+        #noBtn {
+            z-index: 999;
+        }
+
+        #finalMessage { display: none; }
+        .lucky-text { color: #ff4d6d; font-size: 1.4rem; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+    <div id="videoIntro">
+        <video id="introVideo">
+            <source src="intro.mp4" type="video/mp4">
+        </video>
+        <button id="startBtn">Click to Start My Message ❤️</button>
+    </div>
+
+    <div id="mainContent">
+        <div class="card" id="questionCard">
+            <h1>Will you be my Valentine?</h1>
+            
+            <img class="cat-gif" src="https://media4.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3Ym15cm5uNDhndGxsbmppcndoOHJoNWk2bDRsZDB3ejBnM2xjZzlnNSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/MRSd9CadBhMfCr6jk2/giphy.webp" alt="Cute Cat" alt="Cute Cat">
+
+            <div class="btn-container">
+                <button id="yesBtn" class="choice-btn">YES!</button>
+                <button id="noBtn" class="choice-btn">No</button>
+            </div>
+        </div>
+
+        <div id="finalMessage" class="card">
+            <h1 style="font-size: 3rem;">💖</h1>
+            <p class="lucky-text">Yay! I am so lucky to have found you. <br> I love you! ✨</p>
+            <img class="cat-gif" src="https://media0.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3b3Nxdmk4NzVmY3B6djFyMGtidjd2eW5zeXVzempzZ28xeHFyY3MzeiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3ohhwr4hfOHIRvMki4/200.webp">
+        </div>
+    </div>
+
+    <script>
+        const videoIntro = document.getElementById('videoIntro');
+        const introVideo = document.getElementById('introVideo');
+        const startBtn = document.getElementById('startBtn');
+        const mainContent = document.getElementById('mainContent');
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const questionCard = document.getElementById('questionCard');
+        const finalMessage = document.getElementById('finalMessage');
+
+        startBtn.addEventListener('click', () => {
+            startBtn.style.display = 'none';
+            introVideo.play();
+        });
+
+        introVideo.onended = function() {
+            videoIntro.style.opacity = '0';
+            setTimeout(() => {
+                videoIntro.style.display = 'none';
+                mainContent.style.display = 'flex';
+                
+                // --- THE DELAY LOGIC ---
+                // Shows the Yes button after 20000ms (3 seconds)
+                setTimeout(() => {
+                    yesBtn.style.display = 'block';
+                }, 15000); 
+
+            }, 1000);
+        };
+
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        });
+
+        yesBtn.addEventListener('click', () => {
+            questionCard.style.display = 'none';
+            finalMessage.style.display = 'block';
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff85a1', '#ffffff']
+            });
+        });
+    </script>
+</body>
+</html>
